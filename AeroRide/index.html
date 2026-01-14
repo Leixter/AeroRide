@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroRide Ecuador - Prototipo Elite</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="phone-frame">
+    
+        <section id="view-intro" class="app-view active">
+            <div class="intro-bg">
+                <div class="intro-overlay">
+                    <div class="intro-text-group">
+                        <span class="welcome-subtitle">VIAJA RÁPIDO, VIAJA SEGURO</span>
+                        <h1 class="intro-logo">AERORIDE</h1>
+                        <p class="intro-text">Traslados exclusivos hacia los aeropuertos de Ecuador.</p>
+                    </div>
+
+                    <button class="btn-go" onclick="showView('view-login')">➔</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-login" class="app-view">
+            <div class="login-hero"></div>
+            <div class="glass-form-container">
+                <h2 class="form-title">Bienvenido de nuevo</h2>
+                <p class="form-subtitle">Ingresa para planificar tu viaje</p>
+                
+                <div class="input-field">
+                    <input type="email" placeholder="Correo electrónico">
+                </div>
+                <div class="input-field">
+                    <input type="password" placeholder="Contraseña">
+                </div>
+                
+                <button class="btn-elite" onclick="showView('view-home')">INICIAR SESIÓN</button>
+                
+                <div class="form-footer">
+                    <a href="#">Crear cuenta</a> | <a href="#">Olvidé mi clave</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-home" class="app-view">
+            
+            <div class="airport-banner" id="airport-img-container">
+                <div class="banner-overlay">
+                    <div class="welcome-box">
+                        <span class="welcome-subtitle">Te damos la bienvenida</span>
+                        <h1 class="welcome-title">¿A dónde viajas hoy?</h1>
+                    </div>
+                </div>
+            </div>
+
+            <header class="glass-header">
+                <label>Destino Aeropuerto:</label>
+                <select id="airport-selector" onchange="updateAirport()">
+                    <option value="uio">Quito - Mariscal Sucre</option>
+                    <option value="gya">Guayaquil - J.J. de Olmedo</option>
+                    <option value="cue">Cuenca - Mariscal Lamar</option>
+                </select>
+            </header>
+
+            <div class="static-map">
+                <div class="map-overlay"></div>
+            </div>
+
+            <div class="location-pin-container">
+                <img src="assets/images/ubi.jpg" alt="Tu Ubicación" class="location-pin-img">
+            </div>
+
+            <section class="glass-card">
+                <h3 class="card-title">Planifica tu viaje</h3>
+                <div class="booking-grid">
+                    <div class="input-group">
+                        <label>Pasajeros</label>
+                        <div class="glass-counter">
+                            <button onclick="changeQty('people', -1)">-</button>
+                            <span id="qty-people">1</span>
+                            <button onclick="changeQty('people', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Maletas</label>
+                        <div class="glass-counter">
+                            <button onclick="changeQty('bags', -1)">-</button>
+                            <span id="qty-bags">1</span>
+                            <button onclick="changeQty('bags', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="terminal-selector">
+                    <button class="active" onclick="selectTerminal(this)">Nacional</button>
+                    <button onclick="selectTerminal(this)">Internacional</button>
+                </div>
+
+                <div class="price-container">
+                    <span class="price-val" id="trip-price">$25.00</span>
+                </div>
+
+                <button class="btn-elite">CONFIRMAR TRASLADO</button>
+            </section>
+
+            <nav class="glass-nav">
+                <div class="nav-icon active">🏠</div>
+                <div class="nav-icon">📅</div>
+                <div class="nav-icon">💳</div>
+                <div class="nav-icon">👤</div>
+            </nav>
+        </section>
+
+
+
+
+
+
+
+        <section id="view-trips" class="app-view">
+            <div class="glass-header-fixed">
+                <h2 class="view-title">Mis Viajes</h2>
+            </div>
+            <div class="view-scroll-content">
+                <div class="trip-card upcoming">
+                    <span class="trip-tag">Próximo</span>
+                    <div class="trip-info">
+                        <h4>Quito - Mariscal Sucre</h4>
+                        <p>15 Ene, 2026 • 14:30 PM</p>
+                    </div>
+                    <div class="trip-status">Confirmado</div>
+                </div>
+
+                <h4 class="section-divider">Historial</h4>
+                <div class="trip-card past">
+                    <div class="trip-info">
+                        <h4>Guayaquil - J.J. Olmedo</h4>
+                        <p>10 Ene, 2026 • 09:15 AM</p>
+                    </div>
+                    <div class="trip-price-tag">$25.00</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-payments" class="app-view">
+            <div class="glass-header-fixed">
+                <h2 class="view-title">Billetera</h2>
+            </div>
+            <div class="view-scroll-content">
+                <div class="elite-card">
+                    <span class="card-label">Saldo AeroRide</span>
+                    <h2 class="card-balance">$142.50</h2>
+                    <div class="card-chip"></div>
+                    <span class="card-number">**** **** **** 8890</span>
+                </div>
+                
+                <button class="btn-secondary-glass">Añadir Método de Pago</button>
+                
+                <div class="payment-method">
+                    <span>PayPal</span>
+                    <span class="mint-text">Vinculado</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-profile" class="app-view">
+            <div class="profile-header">
+                <div class="profile-pic">👤</div>
+                <h2 class="user-name">Usuario Elite</h2>
+                <span class="user-rank">Pasajero Frecuente</span>
+            </div>
+            <div class="view-scroll-content">
+                <div class="profile-menu">
+                    <div class="menu-item">Editar Perfil ➔</div>
+                    <div class="menu-item">Preferencias de Viaje ➔</div>
+                    <div class="menu-item" onclick="alert('Conectando con Soporte...')">Soporte Técnico ➔</div>
+                    <div class="menu-item logout" onclick="showView('view-intro')">Cerrar Sesión</div>
+                </div>
+            </div>
+        </section>
+
+        <nav class="glass-nav">
+            <div class="nav-icon active" onclick="showView('view-home', this)">🏠</div>
+            <div class="nav-icon" onclick="showView('view-trips', this)">📅</div>
+            <div class="nav-icon" onclick="showView('view-payments', this)">💳</div>
+            <div class="nav-icon" onclick="showView('view-profile', this)">👤</div>
+        </nav>
+
+
+
+
+
+    </div>
+
+    <script>
+        function showView(viewId, clickedIcon = null) {
+            // 1. Ocultar todas las vistas
+            document.querySelectorAll('.app-view').forEach(view => {
+                view.classList.remove('active');
+            });
+
+            // 2. Mostrar la vista seleccionada
+            const targetView = document.getElementById(viewId);
+            if (targetView) {
+                targetView.classList.add('active');
+            }
+
+            // 3. Actualizar iconos de la Nav (si se pasó un icono)
+            if (clickedIcon) {
+                document.querySelectorAll('.nav-icon').forEach(icon => {
+                    icon.classList.remove('active');
+                });
+                clickedIcon.classList.add('active');
+            }
+
+            // 4. Lógica especial para el Home
+            if (viewId === 'view-home') {
+                updateAirport();
+            }
+        }
+        // Rutas a tus imágenes locales
+        const airportImages = {
+            uio: "assets/images/UIOAir.jpeg",
+            gya: "assets/images/GYAAir.jpg",
+            cue: "assets/images/CUEAir.jpeg"
+        };
+
+        function updateAirport() {
+            const selector = document.getElementById('airport-selector');
+            const container = document.getElementById('airport-img-container');
+            container.style.backgroundImage = `url('${airportImages[selector.value]}')`;
+        }
+
+        function changeQty(type, delta) {
+            const el = document.getElementById('qty-' + type);
+            let val = parseInt(el.innerText) + delta;
+            val = val < 1 ? 1 : val;
+            el.innerText = val;
+        }
+
+        // NUEVA FUNCIÓN: Selección de Terminal
+        function selectTerminal(clickedBtn) {
+            // Quita la clase 'active' de todos los botones en este contenedor
+            const buttons = clickedBtn.parentElement.children;
+            for (let btn of buttons) {
+                btn.classList.remove('active');
+            }
+            // Añade la clase 'active' solo al botón clickeado
+            clickedBtn.classList.add('active');
+        }
+
+        window.onload = updateAirport;
+    </script>
+</body>
+</html>

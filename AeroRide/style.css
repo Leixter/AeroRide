@@ -1,0 +1,368 @@
+
+:root {
+    --deep-teal: #051F20;
+    --dark-green: #0B2B26;
+    --mid-green: #163832;
+    --accent-green: #235347;
+    --sage: #8EB69B;
+    --mint: #DAF1DE;
+    --glass-bg: rgba(5, 31, 32, 0.75);
+    --glass-border: rgba(142, 182, 155, 0.25);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+body {
+    background-color: var(--deep-teal);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.phone-frame {
+    width: 360px;
+    height: 720px;
+    background: var(--dark-green);
+    border: 10px solid #1a1a1a;
+    border-radius: 45px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.9);
+}
+
+
+.airport-banner {
+    width: 100%; 
+    height: 190px; 
+    background-size: cover; 
+    background-position: center;
+    position: absolute; 
+    top: 0; 
+    z-index: 10; 
+    transition: 0.5s ease;
+}
+.banner-overlay {
+    width: 100%; 
+    height: 100%; 
+    background: linear-gradient(to bottom, transparent 60%, var(--deep-teal) 100%);
+}
+
+
+.glass-header {
+    position: absolute; 
+    top: 95px; 
+    left: 10px; 
+    right: 10px; 
+    padding: 10px 15px;
+    background: var(--glass-bg); 
+    backdrop-filter: blur(15px); 
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border); 
+    border-radius: 15px; 
+    z-index: 40;
+}
+.glass-header label { font-size: 10px; color: var(--sage); display: block; margin-bottom: 2px; }
+#airport-selector {
+    background: transparent; 
+    border: none; 
+    color: var(--mint); 
+    font-weight: bold; 
+    outline: none; 
+    width: 100%; 
+    cursor: pointer;
+}
+
+#airport-selector option {
+    background-color: #051F20; 
+    color: #DAF1DE; 
+    padding: 10px;
+}
+
+
+.static-map {
+    position: absolute; width: 100%; height: 100%;
+    background: url('https://miro.medium.com/v2/resize:fit:1400/1*qV3u7_vCpf4Ur_7E769B7A.png');
+    background-size: cover; z-index: 1; opacity: 0.4;
+}
+
+
+.location-pin-container {
+    position: absolute;
+    top: 160px; 
+    left: 0;
+    width: 100%;
+    height: 300px; 
+    z-index: 5;   
+    overflow: hidden;
+    background: var(--deep-teal);
+}
+
+.location-pin-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    opacity: 0.8;
+}
+
+
+.glass-card {
+    position: absolute; 
+    bottom: 60px; 
+    left: 0px; 
+    right: 0px;
+    background: var(--mid-green); 
+    backdrop-filter: blur(20px); 
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border); 
+    border-radius: 30px 30px 0 0; 
+    padding: 25px 20px;
+    z-index: 30; 
+}
+.drag-handle { width: 35px; height: 4px; background: var(--sage); opacity: 0.3; margin: 0 auto 15px; border-radius: 10px; }
+.booking-grid {
+    display: flex; 
+    justify-content: center; 
+    gap: 140px; 
+    margin-bottom: 15px; 
+}
+.input-group label { font-size: 11px; color: var(--sage); margin-bottom: 5px; display: block; }
+.glass-counter { 
+    background: rgba(255,255,255,0.05); 
+    border: 1px solid var(--glass-border); 
+    border-radius: 12px; 
+    display: flex; 
+    align-items: center; 
+    padding: 5px 10px; 
+}   
+.glass-counter button { background: none; border: none; color: var(--mint); font-size: 18px; cursor: pointer; }
+.glass-counter span { color: var(--mint); font-weight: bold; margin: 0 10px; }
+
+
+.terminal-selector { display: flex; gap: 8px; margin-bottom: 10px; }
+
+.terminal-selector button {
+    flex: 1; padding: 10px; background: rgba(255,255,255,0.05);
+    border: 1px solid var(--glass-border); border-radius: 12px; color: var(--sage); font-size: 11px;
+    font-weight: 600; cursor: pointer; transition: all 0.3s ease; 
+}
+
+.terminal-selector button:hover {
+    background: rgba(255,255,255,0.1); 
+}
+
+.terminal-selector button.active {
+    background: var(--accent-green); 
+    color: var(--mint); 
+    border-color: var(--accent-green);
+    transform: scale(1.01);
+    box-shadow: 0 2px 8px rgba(35, 83, 71, 0.2); 
+}
+
+.price-container { text-align: center; margin-bottom: 15px; }
+.price-val { font-size: 22px; font-weight: bold; color: var(--mint); }
+
+
+@keyframes pulse-mint {
+    0% { box-shadow: 0 0 0 0 rgba(218, 241, 222, 0.6); }
+    70% { box-shadow: 0 0 0 12px rgba(218, 241, 222, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(218, 241, 222, 0); }
+}
+
+.btn-elite {
+    width: 100%; padding: 14px; background: var(--mint); color: var(--deep-teal);
+    border: none; border-radius: 16px; font-weight: 800; font-size: 14px;
+    text-transform: uppercase; cursor: pointer; transition: all 0.3s ease;
+}
+
+.btn-elite:hover {
+    transform: translateY(-1px); 
+    box-shadow: 0 4px 10px rgba(218, 241, 222, 0.2); 
+    animation: pulse-mint 1.8s infinite;
+}
+
+.btn-elite:active {
+    transform: translateY(1px); 
+    box-shadow: 0 2px 5px rgba(218, 241, 222, 0.3);
+    animation: none;
+}
+
+
+.glass-nav {
+    position: absolute; bottom: 0px; left: 0px; right: 0px; height: 65px;
+    background: var(--deep-teal); backdrop-filter: blur(10px); border: 1px solid var(--glass-border);
+    border-radius: 0px; display: flex; justify-content: space-around; align-items: center; z-index: 10;
+}
+.nav-icon { color: var(--sage); font-size: 18px; opacity: 0.5; cursor: pointer; transition: 0.3s; }
+.nav-icon.active, .nav-icon:hover { color: var(--mint); opacity: 1; }
+
+.welcome-box {
+    padding: 35px 20px 0; 
+    color: var(--mint);
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    z-index: 15; 
+    position: relative;
+}
+
+.welcome-subtitle {
+    font-size: 13px;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.9;
+    display: block;
+}
+
+.welcome-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.card-title {
+    color: var(--mint);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.app-view {
+    display: none;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+.app-view.active { display: block; animation: fadeIn 0.5s ease; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+
+.intro-bg {
+    height: 100%;
+    background: url('assets/images/fondoApp.png') center/cover;
+}
+.intro-overlay {
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(5, 31, 32, 0.3), var(--deep-teal)); 
+    display: flex;
+    flex-direction: column; 
+    justify-content: space-between; 
+    padding: 100px 30px 60px;
+}
+.intro-text-group {
+    margin-top: 30px;
+    color: var(--mint);
+    text-align: left; 
+}
+.intro-logo { 
+    font-size: 42px; 
+    margin-bottom: 10px; 
+    font-family: 'Pacifico', cursive; 
+}
+.btn-go {
+    margin-bottom: 100px;
+    width: 60px; 
+    height: 60px; 
+    border-radius: 50%; 
+    border: 2px solid var(--mint);
+    background: transparent; 
+    color: var(--mint); 
+    font-size: 24px; 
+    cursor: pointer;
+    align-self: center; 
+    transition: 0.3s;
+}
+.btn-go:hover { 
+    background: var(--mint); 
+    color: var(--deep-teal);
+    transform: scale(1.1);
+}
+
+
+.login-hero {
+    height: 40%;
+    background: url('assets/images/CUEAir.jpeg') center/cover;
+}
+.glass-form-container {
+    height: 60%;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--glass-border);
+    border-radius: 30px 30px 0 0;
+    padding: 40px 30px;
+    margin-top: -30px;
+}
+.form-title { color: var(--mint); font-size: 24px; margin-bottom: 5px; }
+.form-subtitle { color: var(--sage); font-size: 13px; margin-bottom: 30px; }
+
+.input-field input {
+    width: 100%; padding: 15px; background: rgba(255,255,255,0.05);
+    border: 1px solid var(--glass-border); border-radius: 12px;
+    color: var(--mint); margin-bottom: 15px; outline: none;
+}
+.form-footer { text-align: center; margin-top: 20px; font-size: 12px; color: var(--sage); }
+.form-footer a { color: var(--mint); text-decoration: none; font-weight: bold; }
+.app-view {
+    display: none; 
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.app-view.active {
+    display: block; 
+}
+
+/* Estilos Comunes para Vistas */
+.view-title { color: var(--mint); padding: 40px 20px 20px; font-size: 24px; }
+.view-scroll-content { padding: 20px; height: calc(100% - 140px); overflow-y: auto; }
+.section-divider { color: var(--sage); font-size: 12px; text-transform: uppercase; margin: 20px 0 10px; }
+
+/* Cards de Viajes */
+.trip-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 15px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.trip-info h4 { color: var(--mint); font-size: 14px; }
+.trip-info p { color: var(--sage); font-size: 11px; }
+.trip-tag { background: var(--accent-green); color: var(--mint); padding: 4px 8px; border-radius: 8px; font-size: 9px; }
+
+/* Estilo Billetera Elite */
+.elite-card {
+    background: linear-gradient(135deg, var(--accent-green), var(--deep-teal));
+    border: 1px solid var(--glass-border);
+    border-radius: 25px;
+    padding: 25px;
+    height: 180px;
+    position: relative;
+    color: var(--mint);
+    margin-bottom: 20px;
+}
+.card-balance { font-size: 32px; margin: 10px 0; }
+.card-chip { width: 40px; height: 30px; background: rgba(255,255,255,0.1); border-radius: 5px; margin-bottom: 20px; }
+
+/* Menú de Perfil */
+.profile-header { text-align: center; padding: 50px 20px 20px; }
+.profile-pic { font-size: 50px; background: var(--glass-bg); width: 80px; height: 80px; line-height: 80px; border-radius: 50%; margin: 0 auto 15px; border: 2px solid var(--sage); }
+.profile-menu { background: var(--glass-bg); border-radius: 25px; overflow: hidden; }
+.menu-item { padding: 18px 20px; color: var(--mint); border-bottom: 1px solid var(--glass-border); font-size: 14px; cursor: pointer; }
+.menu-item:last-child { border-bottom: none; }
+.logout { color: #ff5e5e !important; }
+
+/* Botones Extra */
+.btn-secondary-glass {
+    width: 100%; padding: 12px; background: transparent; border: 1px solid var(--mint); color: var(--mint); border-radius: 12px; margin-bottom: 20px; cursor: pointer;
+}
